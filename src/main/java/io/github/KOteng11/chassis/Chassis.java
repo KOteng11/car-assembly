@@ -1,0 +1,31 @@
+package io.github.KOteng11.chassis;
+
+import java.math.BigDecimal;
+
+public sealed interface Chassis permits UnibodyChassis, SpaceFrameChassis, BodyOnFrameChassis {
+    static void validSpecs(double weightKg, double maxLoadKg, BigDecimal cost){
+        if (weightKg <= 0){
+            throw new IllegalArgumentException("Weight must be greater than 0");
+        }
+
+        if (maxLoadKg <= 0){
+            throw new IllegalArgumentException("Maximum Load must be greater than 0");
+        }
+
+        if (cost.signum() <= 0){
+            throw new IllegalArgumentException("Cost must be positive");
+        }
+    }
+
+    default String describe(){
+        return "Chassis Name: " + getName() + ", Weight: " + weightKg() + " kg"  + ", Maximum Load: " + maxLoadKg() +
+                " kg" + ", Cost: $" + cost() + ", isBody-on-Frame: " + isBodyOnFrame();
+    }
+
+    String getName();
+    ChassisType getChassisType();
+    double weightKg();
+    double maxLoadKg();
+    BigDecimal cost();
+    boolean isBodyOnFrame();
+}
