@@ -18,7 +18,7 @@ public sealed interface Chassis permits UnibodyChassis, SpaceFrameChassis, BodyO
     }
 
     default String describe(){
-        return "Chassis Name: " + getName() + ", Weight: " + weightKg() + " kg"  + ", Maximum Load: " + maxLoadKg() +
+        return "Chassis Type: " + getName() + ", Weight: " + weightKg() + " kg"  + ", Maximum Load: " + maxLoadKg() +
                 " kg" + ", Cost: $" + cost() + ", isBody-on-Frame: " + isBodyOnFrame();
     }
 
