@@ -3,6 +3,10 @@ package io.github.KOteng11;
 
 import io.github.KOteng11.chassis.*;
 import io.github.KOteng11.engine.*;
+import io.github.KOteng11.transmission.*;
+import io.github.KOteng11.wheel.*;
+
+import java.math.BigDecimal;
 
 public class Main {
     public static void main(String[] args) {
@@ -13,5 +17,13 @@ public class Main {
         ChassisFactory chassisFactory = new BodyOnFrameChassisFactory();
         Chassis chassis = chassisFactory.createChassis();
         System.out.println(chassis.describe());
+
+        TransmissionFactory transmissionFactory = new CvtTransmissionFactory();
+        Transmission transmission = transmissionFactory.createTransmission();
+        System.out.println(transmission.describe());
+
+        WheelFactory wheelFactory = new SteelWheelFactory();
+        Wheel wheel = wheelFactory.createWheel();
+        System.out.println(wheel.describe());
     }
 }

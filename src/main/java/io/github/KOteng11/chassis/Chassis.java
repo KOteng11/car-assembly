@@ -5,15 +5,15 @@ import java.math.BigDecimal;
 public sealed interface Chassis permits UnibodyChassis, SpaceFrameChassis, BodyOnFrameChassis {
     static void validSpecs(double weightKg, double maxLoadKg, BigDecimal cost){
         if (weightKg <= 0){
-            throw new IllegalArgumentException("Weight must be greater than 0");
+            throw new IllegalArgumentException("Weight must be positive " + weightKg);
         }
 
         if (maxLoadKg <= 0){
-            throw new IllegalArgumentException("Maximum Load must be greater than 0");
+            throw new IllegalArgumentException("Maximum Load must be positive " + maxLoadKg);
         }
 
-        if (cost.signum() <= 0){
-            throw new IllegalArgumentException("Cost must be positive");
+        if (cost == null || cost.signum() <= 0){
+            throw new IllegalArgumentException("Cost must be positive " + cost);
         }
     }
 

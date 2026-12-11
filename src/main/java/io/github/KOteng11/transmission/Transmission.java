@@ -5,11 +5,11 @@ import java.math.BigDecimal;
 public sealed interface Transmission permits ManualTransmission, AutomaticTransmission, CvtTransmission{
     static void validateSpecs(int gear, BigDecimal cost){
         if (gear <= 0){
-            throw new IllegalArgumentException("Gears must be positive");
+            throw new IllegalArgumentException("Gears must be positive " + gear);
         }
 
-        if (cost.signum() <= 0){
-            throw new IllegalArgumentException("Cost must be positive");
+        if (cost == null || cost.signum() <= 0){
+            throw new IllegalArgumentException("Cost must be positive " + cost);
         }
     }
 
