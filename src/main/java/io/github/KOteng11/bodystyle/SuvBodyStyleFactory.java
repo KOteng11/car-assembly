@@ -4,9 +4,9 @@ import java.math.BigDecimal;
 import java.math.RoundingMode;
 
 public record SuvBodyStyleFactory(int seats, int doors, BigDecimal cost) implements BodyStyleFactory{
-    private static final int DEFAULT_NO_DOORS = 2;
-    private static final int DEFAULT_NO_SEATS = 1;
-    private static final BigDecimal DEFAULT_COST = new BigDecimal("1500");
+    private static final int DEFAULT_NO_DOORS = 4;
+    private static final int DEFAULT_NO_SEATS = 5;
+    private static final BigDecimal DEFAULT_COST = new BigDecimal("2500");
     /**
      * Constructor initializes number of seats, number of doors and the cost of the bodystyle
      * @param seats The number of seats

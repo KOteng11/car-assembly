@@ -1,6 +1,7 @@
 package io.github.KOteng11;
 
 
+import io.github.KOteng11.bodystyle.*;
 import io.github.KOteng11.chassis.*;
 import io.github.KOteng11.engine.*;
 import io.github.KOteng11.transmission.*;
@@ -25,5 +26,9 @@ public class Main {
         WheelFactory wheelFactory = new SteelWheelFactory();
         Wheel wheel = wheelFactory.createWheel();
         System.out.println(wheel.describe());
+
+        BodyStyleFactory bodyStyleFactory = new SuvBodyStyleFactory();
+        BodyStyle bodyStyle = bodyStyleFactory.createBodyStyle();
+        System.out.println(bodyStyle.describe());
     }
 }
