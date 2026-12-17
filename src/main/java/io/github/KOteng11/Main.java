@@ -4,6 +4,7 @@ package io.github.KOteng11;
 import io.github.KOteng11.bodystyle.*;
 import io.github.KOteng11.chassis.*;
 import io.github.KOteng11.engine.*;
+import io.github.KOteng11.interior.*;
 import io.github.KOteng11.transmission.*;
 import io.github.KOteng11.wheel.*;
 
@@ -30,5 +31,9 @@ public class Main {
         BodyStyleFactory bodyStyleFactory = new SuvBodyStyleFactory();
         BodyStyle bodyStyle = bodyStyleFactory.createBodyStyle();
         System.out.println(bodyStyle.describe());
+
+        InteriorFactory interiorFactory = new PremiumInteriorFactory();
+        Interior interior = interiorFactory.createInterior();
+        System.out.println(interior.describe());
     }
 }

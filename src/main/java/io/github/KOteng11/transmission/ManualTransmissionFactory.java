@@ -16,6 +16,7 @@ public record ManualTransmissionFactory(int gear, BigDecimal cost) implements Tr
         this(DEFAULT_GEAR, DEFAULT_COST);
     }
 
+    @Override
     public Transmission createTransmission(){
         return new ManualTransmission(gear, cost);
     }
